@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.ProcessRouteMapper">
+    <resultMap id="detailsResult" type="cn.com.pinai.center.bean.entity.ProcessRouteDetailsEntity">
+        <result column="code" property="processRouteCode"></result>
+        <result column="name" property="processRouteName"></result>
+        <collection property="processList" ofType="cn.com.pinai.center.bean.entity.ProcessEntity">
+            <result column="work_procedure_code" property="workProcessCode"></result>
+            <result column="work_procedure_name" property="workProcessName"></result>
+            <result column="work_report" property="workReport"></result>
+            <result column="work_report_non_scan" property="workReportNonScan"></result>
+            <collection property="equipmentList" ofType="cn.com.pinai.center.bean.entity.ProcessEquipmentEntity">
+                <result column="equipment_id" property="equipmentCode"></result>
+                <result column="equipment_name" property="equipmentName"></result>
+                <result column="production_line_id" property="productionLineId"></result>
+                <result column="production_line_name" property="productionLineName"></result>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="getProcessRouteDetails" resultMap="detailsResult">
+        SELECT we.equipment_id,
+               we.equipment_name,
+               te.production_line_id,
+               te.production_line_name,
+               pr.`code`,
+               pr.`name`,
+               wp.work_procedure_code,
+               wp.work_report,
+               wp.work_procedure_name,
+               wp.work_report_non_scan
+        FROM t_pr_wp_equipment AS we
+                 join t_equipment te on we.equipment_id = te.equipment_id
+                 LEFT JOIN t_pr_work_procedure AS wp ON wp.work_procedure_code = we.work_procedure_code
+                 LEFT JOIN t_process_route AS pr ON pr.CODE = wp.process_code and we.process_code = pr.code
+        WHERE pr.status = '1'
+          and wp.deleted is null
+          and pr.deleted is null
+          and te.deleted is null
+          and we.deleted is null
+          and wp.work_report = 1
+          and pr.`material_code` = #{materialCode}
+        ORDER BY wp.serial_num ASC
+    </select>
+
+<!--    <select id="getProcessRouteDetails" resultMap="detailsResult">-->
+<!--        SELECT we.equipment_id,-->
+<!--               we.equipment_name,-->
+<!--               te.production_line_id,-->
+<!--               te.production_line_name,-->
+<!--               pr.`code`,-->
+<!--               pr.`name`,-->
+<!--               wp.work_procedure_code,-->
+<!--               wp.work_report,-->
+<!--               wp.work_procedure_name,-->
+<!--               wp.work_report_non_scan-->
+<!--        FROM t_pr_work_procedure AS wp-->
+<!--                 LEFT JOIN t_pr_wp_equipment AS we ON wp.work_procedure_code = we.work_procedure_code-->
+<!--                 LEFT JOIN t_equipment te on we.equipment_id = te.equipment_id-->
+<!--                 LEFT JOIN t_process_route AS pr ON pr.CODE = wp.process_code-->
+<!--        WHERE pr.status = '1'-->
+<!--          and wp.deleted is null-->
+<!--          and pr.deleted is null-->
+<!--          and te.deleted is null-->
+<!--          and we.deleted is null-->
+<!--          and (wp.work_report = 1 or wp.work_report_non_scan = '1')-->
+<!--          and pr.`material_code` = #{materialCode}-->
+<!--        ORDER BY wp.serial_num ASC-->
+<!--    </select>-->
+</mapper>

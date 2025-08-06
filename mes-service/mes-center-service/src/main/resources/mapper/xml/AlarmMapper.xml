@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.AlarmMapper">
+
+    <resultMap type="cn.com.pinai.center.bean.api.resp.AlarmRes" id="TAlarmResult">
+
+    </resultMap>
+
+    <sql id="selectTAlarmVo">id,code,origin,andon_id,description,device_id,alarm_time,create_user,update_user,create_time,update_time,deleted</sql>
+
+
+    <select id="queryById" resultMap="TAlarmResult">
+        SELECT
+            a.id AS id,
+            a.code AS code,
+            a.description AS description,
+            a.device_id AS deviceId,
+            c.name AS productLine,
+            d.name AS machineType,
+            a.andon_id AS andonId,
+            a.origin AS origin,
+            a.alarm_time AS alarmTime
+        FROM
+            t_alarm AS a
+                LEFT JOIN t_equipment AS b
+                          ON a.device_id = b.equipment_id
+                LEFT JOIN t_production_line AS c
+                          ON b.production_line_id = c.production_line_id
+                LEFT JOIN t_machine_type AS d
+                          on c.machine_type_id = d.machine_type_id
+        WHERE a.id = #{id} LIMIT 1
+    </select>
+
+    <select id="query" parameterType="cn.com.pinai.center.bean.entity.AlarmQueryEntity" resultMap="TAlarmResult">
+        SELECT
+        a.id AS id,
+        a.code AS code,
+        a.description AS description,
+        a.device_id AS deviceId,
+        c.name AS productLine,
+        d.name AS machineType,
+        a.andon_id AS andonId,
+        a.origin AS origin,
+        a.alarm_time AS alarmTime
+        FROM
+        t_alarm AS a
+        LEFT JOIN t_equipment AS b
+        ON a.device_id = b.equipment_id
+        LEFT JOIN t_production_line AS c
+        ON b.production_line_id = c.production_line_id
+        LEFT JOIN t_machine_type AS d
+        on c.machine_type_id = d.machine_type_id
+        WHERE 1=1
+        <if test = "alarmQueryEntity.origin!=null and alarmQueryEntity.origin!='' ">
+            AND a.origin = #{alarmQueryEntity.origin}
+        </if>
+        <if test = "alarmQueryEntity.code!=null and alarmQueryEntity.code!='' ">
+            AND a.code LIKE #{alarmQueryEntity.code}
+        </if>
+        <if test = "alarmQueryEntity.machineType!=null and alarmQueryEntity.machineType!='' ">
+            AND d.name LIKE #{alarmQueryEntity.machineType}
+        </if>
+        <if test = "alarmQueryEntity.deviceId!=null and alarmQueryEntity.deviceId!='' ">
+            AND a.device_id LIKE #{alarmQueryEntity.deviceId}
+        </if>
+        <if test = "alarmQueryEntity.description!=null and alarmQueryEntity.description!='' ">
+            AND a.description LIKE #{alarmQueryEntity.description}
+        </if>
+        <if test = "alarmQueryEntity.alarmTimeStart!=null ">
+            AND a.alarm_time &gt; #{alarmQueryEntity.alarmTimeStart}
+        </if>
+        <if test = "alarmQueryEntity.alarmTimeEnd!=null ">
+            AND a.alarm_time &lt; #{alarmQueryEntity.alarmTimeEnd}
+        </if>
+        ORDER BY a.id DESC
+    </select>
+
+    <select id="downTimeQuery" resultType="java.lang.Integer">
+    select count(*) from t_alarm
+    where 1=1
+        <if test="equipmentIds!=null and equipmentIds.size()>0">
+           and device_id in
+            <foreach collection="equipmentIds" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="startTime!=null">and  alarm_time &gt;= #{startTime}</if>
+        <if test="endTime!=null">and alarm_time &lt;= #{endTime}</if>
+    </select>
+
+
+</mapper>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TTorsionTestDataMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.dataobject.TTorsionTestData" id="TTorsionTestDataResult">
+        <result property="id"    column="id"/>
+        <result property="materialCode"    column="material_code"/>
+        <result property="produce"    column="produce"/>
+        <result property="standard"    column="standard"/>
+        <result property="tcoDc"    column="tco_dc"/>
+        <result property="norms"    column="norms"/>
+        <result property="normsUpperLimit"    column="norms_upper_limit"/>
+        <result property="normsCore"    column="norms_core"/>
+        <result property="normsLowerLimit"    column="norms_lower_limit"/>
+        <result property="productionUnit"    column="production_unit"/>
+        <result property="machineNumber"    column="machine_number"/>
+        <result property="inspector"    column="inspector"/>
+        <result property="samplingQuantity"    column="sampling_quantity"/>
+        <result property="testValue"    column="test_value"/>
+        <result property="maxValue"    column="max_value"/>
+        <result property="minValue"    column="min_value"/>
+        <result property="sumValue"    column="sum_value"/>
+        <result property="averageValue"    column="average_value"/>
+        <result property="rValue"    column="r_value"/>
+        <result property="dateStr"    column="date_str"/>
+        <result property="timeStr"    column="time_str"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+        <result property="category"    column="category"/>
+        <result property="classes"    column="classes"/>
+    </resultMap>
+
+    <sql id="selectTTorsionTestDataVo">id,material_code,produce,standard,tco_dc,norms,norms_upper_limit,norms_core,norms_lower_limit,production_unit,machine_number,inspector,sampling_quantity,test_value,max_value,min_value,sum_value,average_value,r_value,date_str,time_str,create_user,update_user,create_time,update_time,deleted,category,classes</sql>
+
+    <select id="selectTTorsionTestDataList" parameterType="cn.com.pinai.center.bean.dataobject.TTorsionTestData" resultMap="TTorsionTestDataResult">
+        select <include refid="selectTTorsionTestDataVo"/> from t_torsion_test_data
+        where deleted is null
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="produce != null  and produce != ''"> and produce = #{produce}</if>
+            <if test="standard != null  and standard != ''"> and standard = #{standard}</if>
+            <if test="tcoDc != null  and tcoDc != ''"> and tco_dc = #{tcoDc}</if>
+            <if test="norms != null "> and norms = #{norms}</if>
+            <if test="normsUpperLimit != null "> and norms_upper_limit = #{normsUpperLimit}</if>
+            <if test="normsCore != null "> and norms_core = #{normsCore}</if>
+            <if test="normsLowerLimit != null "> and norms_lower_limit = #{normsLowerLimit}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and production_unit = #{productionUnit}</if>
+            <if test="machineNumber != null  and machineNumber != ''"> and machine_number = #{machineNumber}</if>
+            <if test="inspector != null  and inspector != ''"> and inspector = #{inspector}</if>
+            <if test="samplingQuantity != null "> and sampling_quantity = #{samplingQuantity}</if>
+            <if test="testValue != null "> and test_value = #{testValue}</if>
+            <if test="maxValue != null "> and max_value = #{maxValue}</if>
+            <if test="minValue != null "> and min_value = #{minValue}</if>
+            <if test="sumValue != null "> and sum_value = #{sumValue}</if>
+            <if test="averageValue != null "> and average_value = #{averageValue}</if>
+            <if test="rValue != null "> and r_value = #{rValue}</if>
+            <if test="dateStr != null "> and date_str = #{dateStr}</if>
+            <if test="timeStr != null  and timeStr != ''"> and time_str = #{timeStr}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="category != null  and category != ''"> and category = #{category}</if>
+            <if test="classes != null  and classes != ''"> and classes = #{classes}</if>
+    </select>
+    <select id="exportTorsionInfo" resultType="cn.com.pinai.center.bean.dataobject.TTorsionTestData">
+        select <include refid="selectTTorsionTestDataVo"/> from t_torsion_test_data
+        where deleted is null
+        <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+        <if test="produce != null  and produce != ''"> and produce = #{produce}</if>
+        <if test="standard != null  and standard != ''"> and standard = #{standard}</if>
+        <if test="beginTime != null and endTime !=null "> and date_str between #{beginTime} and #{endTime}</if>
+        order by date_str,time_str
+    </select>
+
+
+</mapper>

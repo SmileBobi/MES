@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.FactoryCustomLabelCompareMapper">
+    <resultMap id="tcoRetrospectResult" type="cn.com.pinai.center.bean.entity.FactoryCustomLabelCompareEntity">
+        <id column="id" property="id"/>
+        <result column="batch_code" property="batchCode"></result>
+        <result column="custom_code" property="customCode"></result>
+        <result column="create_user" property="createUser"></result>
+        <result column="create_time" property="createTime"></result>
+        <association property="labelPrintInfo" javaType="cn.com.pinai.center.bean.entity.LabelPrintEntity">
+            <id column="labelPrint_id" property="id"/>
+            <!--column为数据库名字,property对应实体类的属性名称-->
+            <result column="batch_code" property="batchCode"></result>
+            <result column="material_code" property="materialCode"></result>
+            <result column="create_user" property="createUser"></result>
+            <result column="create_time" property="createTime"></result>
+            <collection property="feedingList" ofType="cn.com.pinai.center.bean.entity.TcoFeedingEntity">
+                <id column="feeding_id" property="id"/>
+                <result column="feeding_material_code" property="materialCode"></result>
+                <result column="feeding_create_user" property="createUser"></result>
+                <result column="feeding_create_time" property="createTime"></result>
+            </collection>
+        </association>
+    </resultMap>
+
+    <select id="getTcoRetrospectResults" resultMap="tcoRetrospectResult">
+        select fclc.custom_code,
+            lp.batch_code ,lp.material_code ,lp.create_user ,lp.create_time,lp.id labelPrint_id,
+            f.material_code feeding_material_code,f.create_user feeding_create_user,f.create_time feeding_create_time,f.id feeding_id
+        from t_factory_custom_label_compare fclc
+        left join t_label_print lp on fclc.batch_code=lp.batch_code
+        left join t_feeding f on lp.add_time =f.add_time and lp.material_code =f.finished_product_material_code
+        where 1=1
+        <if test="batchCode !=null and batchCode !=''">
+            and (fclc.batch_Code = #{batchCode} or  lp.batch_Code = #{batchCode})
+        </if>
+    </select>
+
+    <select id="getUserInfoByUserId" resultType="cn.com.pinai.center.bean.entity.UserEntity" parameterType="java.lang.String">
+        select * from t_sys_user where user_id = #{userId}
+    </select>
+</mapper>

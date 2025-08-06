@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TManHourCalculationMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.dataobject.TManHourCalculation" id="TManHourCalculationResult">
+        <result property="id"    column="id"/>
+        <result property="version"    column="version"/>
+        <result property="materialCode"    column="material_code"/>
+        <result property="workProcedureName"    column="work_procedure_name"/>
+        <result property="demand"    column="demand"/>
+        <result property="humanResources"    column="human_resources"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+    </resultMap>
+
+    <sql id="selectTManHourCalculationVo">id,version,material_code,work_procedure_name,demand,human_resources,create_user,update_user,create_time,update_time,deleted</sql>
+
+    <select id="selectTManHourCalculationList" parameterType="cn.com.pinai.center.bean.dataobject.TManHourCalculation" resultMap="TManHourCalculationResult">
+        select <include refid="selectTManHourCalculationVo"/> from t_man_hour_calculation
+        where deleted is null
+            <if test="version != null  and version != ''"> and version = #{version}</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="workProcedureName != null  and workProcedureName != ''"> and work_procedure_name like concat('%', #{workProcedureName}, '%')</if>
+            <if test="demand != null "> and demand = #{demand}</if>
+            <if test="humanResources != null "> and human_resources = #{humanResources}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="deleted != null "> and deleted = #{deleted}</if>
+    </select>
+
+
+</mapper>

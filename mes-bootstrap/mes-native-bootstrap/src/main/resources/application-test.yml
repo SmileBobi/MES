@@ -1,0 +1,156 @@
+server:
+  port: 9080
+spring:
+  mail:
+    #smtp服务主机  qq邮箱则为smtp.qq.com
+    host: smtp.qiye.163.com
+    #服务协议
+    protocol: smtp
+    # 编码集
+    default-encoding: UTF-8
+    #发送邮件的账户
+    username: MES@yinko.com.cn
+    #授权码
+    password: MK9QAkBBECsjsjZT
+    test-connection: true
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  application:
+    name: mes-admin
+  shardingsphere:
+    datasource:
+      names: master
+      master:
+        type: com.zaxxer.hikari.HikariDataSource
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        jdbc-url: jdbc:mysql://192.168.240.13:3306/mes?serverTimezone=Asia/Shanghai&allowMultiQueries=true
+        username: root
+        password: 123456
+    sharding:
+      tables:
+        t_material_produce_report:
+          actual-data-nodes: master.t_material_produce_report_$->{0..64}
+          table-strategy:
+            standard:
+              sharding-column: material_production_code
+              precise-algorithm-class-name: cn.com.pinai.config.MesShardingRule
+            keygenerator:
+              column: id
+              type: SNOWFLAKE
+    props:
+      sql:
+        show: true
+  redis:
+    host: 192.168.240.13 #单机配置
+    port: 6379 #单机配置
+    #cluster:
+    # Redis默认情况下有16个分片，配置具体使用的分片，默认为0
+    database: 0
+    lettuce:
+      pool:
+        # 连接池最大连接数 默认8 ，负数表示没有限制
+        max-active: 8
+        # 连接池最大阻塞等待时间（使用负值表示没有限制） 默认-1
+        max-wait: -1
+        # 连接池中的最大空闲连接 默认8
+        max-idle: 8
+        # 连接池中的最小空闲连接 默认0
+        min-idle: 0
+  elasticsearch:
+    rest:
+      uris: http://192.168.240.13:9200
+  jackson:
+    date-format: "yyyy-MM-dd HH:mm:ss"
+    time-zone: GMT+8
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 200MB
+  boot:
+    admin:
+      client:
+        url: http://192.168.240.13:29090
+        instance:
+          service-url: http://192.168.240.13:9080
+  arthas:
+    enabled: false
+  mvc:
+    format:
+      date: yyyy-MM-dd
+      time: HH:mm:ss
+      date-time: yyyy-MM-dd HH:mm:ss
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-value: "now()"
+      logic-not-delete-value: "null"
+  mapper-locations: classpath:/mapper/**/*.xml
+minio:
+  endpoint: http://192.168.240.13:9900
+  accesskey: admin
+  secretkey: 12345678
+  bucket: file
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+sa-token:
+  is-log: true
+  token-name: token
+  timeout: -1
+  activity-timeout: 86400
+  is-share: false
+  is-read-body: false
+  is-read-cookie: false
+  token-style: simple-uuid
+logging:
+  level:
+    org.elasticsearch.client: error
+    com.alibaba.druid.pool.DruidAbstractDataSource: error
+sequence:
+  cache:
+    rows:
+      - name: user
+        step: 10
+      - name: material_produce_report
+        step: 3000
+      - name: package_code
+        step: 1
+      - name: andon
+        step: 1
+      - name: NZX
+        step: 1
+      - name: non_scan_report
+        step: 1
+      - name: tco_package_code
+        step: 1
+      - name: factory_label_code
+        step: 1
+      - name: feeding_label_code
+        step: 1
+      - name: C0001_label_label_code
+        step: 1
+      - name: C0002_label_label_code
+        step: 1
+      - name: C0015_label_label_code
+        step: 1
+      - name: marking_code
+        step: 1
+      - name: gauge_sheet_code
+        step: 1
+      - name: film_application_label
+        step: 1
+scheduled-task-run: true
+backup-task-run: true
+# AB库执行任务
+a-b-database-task-run: false

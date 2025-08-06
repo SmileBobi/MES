@@ -1,0 +1,41 @@
+package cn.com.pinai.center.bean.api.req;
+
+import cn.com.pinai.core.bean.req.CommonRequest;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+@Data
+@ApiModel("TCO投料")
+public class TcoInsideFeedingAddReq extends CommonRequest {
+
+    @ApiModelProperty(value = "订单ID")
+    private String orderId;
+
+    @ApiModelProperty(value = "订单数量")
+    private Integer orderQuantity;
+
+    @ApiModelProperty(value = "原材料批次号")
+    private String materialCode;
+
+    @ApiModelProperty(value = "成品料号")
+    private String finishedProductMaterialCode;
+
+    @ApiModelProperty(value = "料号")
+    private String shipmentItemNo;
+
+    @ApiModelProperty(value = "型号")
+    private String model;
+
+    @ApiModelProperty(value = "产线")
+    private String productionLine;
+
+    @ApiModelProperty(value = "班次")
+    private String classes;
+
+    @ApiModelProperty(value = "领料数")
+    private Integer count;
+
+    private String feedingTime;
+
+}

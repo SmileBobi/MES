@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration xmlns="http://www.example.org/Holiday" hierarchy="CN" description="China">
+    <Holidays>
+        <Fixed month="SEPTEMBER" day="15"/>
+        <Fixed month="SEPTEMBER" day="22"/>
+        <Fixed month="SEPTEMBER" day="29"/>
+        <Fixed month="OCTOBER" day="1"/>
+        <Fixed month="OCTOBER" day="2"/>
+        <Fixed month="OCTOBER" day="3"/>
+        <Fixed month="OCTOBER" day="6"/>
+        <Fixed month="OCTOBER" day="13"/>
+        <Fixed month="OCTOBER" day="20"/>
+        <Fixed month="OCTOBER" day="27"/>
+    </Holidays>
+</Configuration>

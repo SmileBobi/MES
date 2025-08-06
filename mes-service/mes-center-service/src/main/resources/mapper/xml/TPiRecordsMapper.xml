@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TPiRecordsMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.dataobject.TPiRecords" id="TPiRecordsResult">
+        <result property="id"    column="id"/>
+        <result property="orderId"    column="order_id"/>
+        <result property="materialCode"    column="material_code"/>
+        <result property="deviceCode"    column="device_code"/>
+        <result property="gaugeCode"    column="gauge_code"/>
+        <result property="productionLine"    column="production_line"/>
+        <result property="materialLabel"    column="material_label"/>
+        <result property="rawMaterialCode"    column="raw_material_code"/>
+        <result property="rawMaterialBatch"    column="raw_material_batch"/>
+        <result property="rawMaterialNumber"    column="raw_material_number"/>
+        <result property="turnoverLabel"    column="turnover_label"/>
+        <result property="turnoverQuantity"    column="turnover_quantity"/>
+        <result property="usedNumber"    column="used_number"/>
+        <result property="crossOrder"    column="cross_order"/>
+        <result property="piType"    column="pi_type"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+        <result property="shift"    column="shift"/>
+    </resultMap>
+
+    <sql id="selectTPiRecordsVo">id,order_id,material_code,device_code,gauge_code,production_line,material_label,raw_material_code,raw_material_batch,raw_material_number,turnover_label,turnover_quantity,used_number,cross_order,pi_type,create_user,update_user,create_time,update_time,deleted,shift</sql>
+
+    <select id="selectTPiRecordsList" parameterType="cn.com.pinai.center.bean.dataobject.TPiRecords" resultMap="TPiRecordsResult">
+        select <include refid="selectTPiRecordsVo"/> from t_pi_records
+        where deleted is null
+            <if test="orderId != null  and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="deviceCode != null  and deviceCode != ''"> and device_code = #{deviceCode}</if>
+            <if test="gaugeCode != null  and gaugeCode != ''"> and gauge_code = #{gaugeCode}</if>
+            <if test="productionLine != null  and productionLine != ''"> and production_line = #{productionLine}</if>
+            <if test="materialLabel != null  and materialLabel != ''"> and material_label = #{materialLabel}</if>
+            <if test="rawMaterialCode != null  and rawMaterialCode != ''"> and raw_material_code = #{rawMaterialCode}</if>
+            <if test="rawMaterialBatch != null  and rawMaterialBatch != ''"> and raw_material_batch = #{rawMaterialBatch}</if>
+            <if test="rawMaterialNumber != null "> and raw_material_number = #{rawMaterialNumber}</if>
+            <if test="turnoverLabel != null  and turnoverLabel != ''"> and turnover_label = #{turnoverLabel}</if>
+            <if test="turnoverQuantity != null "> and turnover_quantity = #{turnoverQuantity}</if>
+            <if test="usedNumber != null "> and used_number = #{usedNumber}</if>
+            <if test="crossOrder != null  and crossOrder != ''"> and cross_order = #{crossOrder}</if>
+            <if test="piType != null  and piType != ''"> and pi_type = #{piType}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="deleted != null "> and deleted = #{deleted}</if>
+            <if test="shift != null  and shift != ''"> and shift = #{shift}</if>
+    </select>
+
+
+</mapper>

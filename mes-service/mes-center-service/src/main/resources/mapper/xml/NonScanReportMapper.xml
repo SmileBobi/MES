@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.NonScanReportMapper">
+
+    <resultMap type="cn.com.pinai.center.bean.api.resp.NonScanReportOutput" id="NonScanReportOutput">
+        <result column="report_id" property="reportId"></result>
+        <result column="order_id" property="orderId"></result>
+        <result column="material_production_code" property="materialProductionCode"></result>
+        <result column="work_procedure_id" property="workProcedureId"></result>
+        <result column="work_procedure_code" property="workProcedureCode"></result>
+        <result column="work_procedure_name" property="workProcedureName"></result>
+        <result column="ok_num" property="okNum"></result>
+        <result column="ng_num" property="ngNum"></result>
+        <result column="report_time" property="reportTime"></result>
+        <result column="report_user" property="reportUser"></result>
+        <result column="gauge_code1" property="gaugeCode1"></result>
+        <result column="gauge_code2" property="gaugeCode2"></result>
+        <result column="gauge_code3" property="gaugeCode3"></result>
+        <result column="gauge_code4" property="gaugeCode4"></result>
+        <result column="gauge_code5" property="gaugeCode5"></result>
+        <result column="gauge_code6" property="gaugeCode6"></result>
+        <result column="gauge_code7" property="gaugeCode7"></result>
+        <result column="gauge_code8" property="gaugeCode8"></result>
+        <result column="gauge_code9" property="gaugeCode9"></result>
+        <result column="gauge_code10" property="gaugeCode10"></result>
+        <result column="gauge_code11" property="gaugeCode11"></result>
+        <result column="gauge_code12" property="gaugeCode12"></result>
+        <result column="planned_quantity" property="plannedQuantity"></result>
+        <result column="nickname" property="reportUserName"></result>
+    </resultMap>
+
+    <resultMap type="cn.com.pinai.center.bean.api.resp.NonScanReportRes" id="NonScanReportRes">
+        <result column="report_id" property="reportId"></result>
+        <result column="order_id" property="orderId"></result>
+        <result column="material_production_code" property="materialProductionCode"></result>
+        <result column="work_procedure_id" property="workProcedureId"></result>
+        <result column="work_procedure_code" property="workProcedureCode"></result>
+        <result column="work_procedure_name" property="workProcedureName"></result>
+        <result column="ok_num" property="okNum"></result>
+        <result column="ng_num" property="ngNum"></result>
+        <result column="report_time" property="reportTime"></result>
+        <result column="report_user" property="reportUser"></result>
+        <result column="gauge_code1" property="gaugeCode1"></result>
+        <result column="gauge_code2" property="gaugeCode2"></result>
+        <result column="gauge_code3" property="gaugeCode3"></result>
+        <result column="gauge_code4" property="gaugeCode4"></result>
+        <result column="gauge_code5" property="gaugeCode5"></result>
+        <result column="gauge_code6" property="gaugeCode6"></result>
+        <result column="gauge_code7" property="gaugeCode7"></result>
+        <result column="gauge_code8" property="gaugeCode8"></result>
+        <result column="gauge_code9" property="gaugeCode9"></result>
+        <result column="gauge_code10" property="gaugeCode10"></result>
+        <result column="gauge_code11" property="gaugeCode11"></result>
+        <result column="gauge_code12" property="gaugeCode12"></result>
+        <result column="planned_quantity" property="plannedQuantity"></result>
+        <result column="nickname" property="reportUserName"></result>
+    </resultMap>
+
+    <select id="query" parameterType="cn.com.pinai.center.bean.entity.NonScanReportQueryEntity" resultMap="NonScanReportRes">
+        SELECT a.*,c.planned_quantity as planned_quantity,b.nickname AS nickname FROM t_non_scan_report AS a LEFT JOIN t_sys_user AS b ON a.report_user = b.user_id
+        LEFT JOIN t_production_order AS c ON a.order_id = c.order_id
+        WHERE a.deleted IS NULL AND b.deleted IS NULL AND c.deleted IS NULL
+        <if test = "entity.orderId!=null and entity.orderId!='' ">
+            AND a.order_id LIKE #{entity.orderId}
+        </if>
+        <if test = "entity.materialProductionCode!=null and entity.materialProductionCode!='' ">
+            AND a.material_production_code LIKE #{entity.materialProductionCode}
+        </if>
+        <if test = "entity.workProcedureName!=null and entity.workProcedureName!='' ">
+            AND a.work_procedure_name LIKE #{entity.workProcedureName}
+        </if>
+        <if test = "entity.gaugeCode!=null and entity.gaugeCode!='' ">
+            AND (
+            a.gauge_code1 = #{entity.gaugeCode}
+            OR a.gauge_code1 = #{entity.gaugeCode}
+            OR a.gauge_code2 = #{entity.gaugeCode}
+            OR a.gauge_code3 = #{entity.gaugeCode}
+            OR a.gauge_code4 = #{entity.gaugeCode}
+            OR a.gauge_code5 = #{entity.gaugeCode}
+            OR a.gauge_code6 = #{entity.gaugeCode}
+            OR a.gauge_code7 = #{entity.gaugeCode}
+            OR a.gauge_code8 = #{entity.gaugeCode}
+            OR a.gauge_code10 = #{entity.gaugeCode}
+            OR a.gauge_code11 = #{entity.gaugeCode}
+            OR a.gauge_code12 = #{entity.gaugeCode}
+            )
+        </if>
+        <if test = "entity.reportStartTime!=null">
+            AND a.report_time &gt; #{entity.reportStartTime}
+        </if>
+        <if test = "entity.reportEndTime!=null">
+            AND a.report_time &lt; #{entity.reportEndTime}
+        </if>
+        <if test = "entity.reportUser!=null and entity.reportUser!='' ">
+            AND b.nickname LIKE #{entity.reportUser}
+        </if>
+        ORDER BY a.report_time DESC
+    </select>
+
+    <select id="queryAll" parameterType="cn.com.pinai.center.bean.entity.NonScanReportQueryEntity" resultMap="NonScanReportOutput">
+        SELECT a.*,c.planned_quantity as planned_quantity,b.nickname AS nickname FROM t_non_scan_report AS a LEFT JOIN t_sys_user AS b ON a.report_user = b.user_id
+        LEFT JOIN t_production_order AS c ON a.order_id = c.order_id
+        WHERE a.deleted IS NULL AND b.deleted IS NULL AND c.deleted IS NULL
+        <if test = "entity.orderId!=null and entity.orderId!='' ">
+            AND a.order_id LIKE #{entity.orderId}
+        </if>
+        <if test = "entity.materialProductionCode!=null and entity.materialProductionCode!='' ">
+            AND a.material_production_code LIKE #{entity.materialProductionCode}
+        </if>
+        <if test = "entity.workProcedureName!=null and entity.workProcedureName!='' ">
+            AND a.work_procedure_name LIKE #{entity.workProcedureName}
+        </if>
+        <if test = "entity.gaugeCode!=null and entity.gaugeCode!='' ">
+            AND (
+            a.gauge_code1 = #{entity.gaugeCode}
+            OR a.gauge_code1 = #{entity.gaugeCode}
+            OR a.gauge_code2 = #{entity.gaugeCode}
+            OR a.gauge_code3 = #{entity.gaugeCode}
+            OR a.gauge_code4 = #{entity.gaugeCode}
+            OR a.gauge_code5 = #{entity.gaugeCode}
+            OR a.gauge_code6 = #{entity.gaugeCode}
+            OR a.gauge_code7 = #{entity.gaugeCode}
+            OR a.gauge_code8 = #{entity.gaugeCode}
+            OR a.gauge_code10 = #{entity.gaugeCode}
+            OR a.gauge_code11 = #{entity.gaugeCode}
+            OR a.gauge_code12 = #{entity.gaugeCode}
+            )
+        </if>
+        <if test = "entity.reportStartTime!=null">
+            AND a.report_time &gt; #{entity.reportStartTime}
+        </if>
+        <if test = "entity.reportEndTime!=null">
+            AND a.report_time &lt; #{entity.reportEndTime}
+        </if>
+        <if test = "entity.reportUser!=null and entity.reportUser!='' ">
+            AND b.nickname LIKE #{entity.reportUser}
+        </if>
+        ORDER BY a.report_time DESC
+    </select>
+
+</mapper>

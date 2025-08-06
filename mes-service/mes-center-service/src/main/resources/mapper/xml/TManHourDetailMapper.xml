@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TManHourDetailMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.entity.TManHourDetail" id="TManHourDetailResult">
+        <result property="id"    column="id"/>
+        <result property="version"    column="version"/>
+        <result property="materialCode"    column="material_code"/>
+        <result property="workProcedureCode"    column="work_procedure_code"/>
+        <result property="workProcedureName"    column="work_procedure_name"/>
+        <result property="processCode"    column="process_code"/>
+        <result property="serialNum"    column="serial_num"/>
+        <result property="workReportNonScan"    column="work_report_non_scan"/>
+        <result property="workReport"    column="work_report"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+        <result property="manHourNum"    column="man_hour_num"/>
+        <result property="capacityNum"    column="capacity_num"/>
+    </resultMap>
+
+    <sql id="selectTManHourDetailVo">id,man_hour_id,work_procedure_code,work_procedure_name,process_code,serial_num,work_report_non_scan,work_report,create_user,update_user,create_time,update_time,deleted,man_hour_num,capacity_num</sql>
+
+    <select id="selectTManHourDetailList" parameterType="cn.com.pinai.center.bean.entity.TManHourDetail" resultMap="TManHourDetailResult">
+        select <include refid="selectTManHourDetailVo"/> from t_man_hour_detail
+        where deleted is null
+            <if test="manHourId != null "> and man_hour_id = #{manHourId}</if>
+            <if test="workProcedureCode != null  and workProcedureCode != ''"> and work_procedure_code = #{workProcedureCode}</if>
+            <if test="workProcedureName != null  and workProcedureName != ''"> and work_procedure_name like concat('%', #{workProcedureName}, '%')</if>
+            <if test="processCode != null  and processCode != ''"> and process_code = #{processCode}</if>
+            <if test="serialNum != null "> and serial_num = #{serialNum}</if>
+            <if test="workReportNonScan != null  and workReportNonScan != ''"> and work_report_non_scan = #{workReportNonScan}</if>
+            <if test="workReport != null "> and work_report = #{workReport}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="deleted != null "> and deleted = #{deleted}</if>
+            <if test="manHourNum != null "> and man_hour_num = #{manHourNum}</if>
+            <if test="capacityNum != null "> and capacity_num = #{capacityNum}</if>
+    </select>
+
+
+</mapper>

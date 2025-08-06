@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TCcdPictureMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.dataobject.TCcdPicture" id="TCcdPictureResult">
+        <result property="id"    column="id"/>
+        <result property="path"    column="path"/>
+        <result property="name"    column="name"/>
+        <result property="operationTime"    column="operation_time"/>
+        <result property="operationUser"    column="operation_user"/>
+        <result property="materialProductionCode"    column="material_production_code"/>
+        <result property="result"    column="result"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+    </resultMap>
+
+    <sql id="selectTCcdPictureVo">id,path,name,operation_time,operation_user,material_production_code,result,create_user,update_user,create_time,update_time,deleted</sql>
+
+    <select id="selectTCcdPictureList" parameterType="cn.com.pinai.center.bean.dataobject.TCcdPicture" resultMap="TCcdPictureResult">
+        select <include refid="selectTCcdPictureVo"/> from t_ccd_picture
+        where deleted is null
+            <if test="path != null  and path != ''"> and path = #{path}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="operationTime != null "> and operation_time = #{operationTime}</if>
+            <if test="operationUser != null  and operationUser != ''"> and operation_user = #{operationUser}</if>
+            <if test="materialProductionCode != null  and materialProductionCode != ''"> and material_production_code = #{materialProductionCode}</if>
+            <if test="result != null "> and result = #{result}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="deleted != null "> and deleted = #{deleted}</if>
+    </select>
+
+
+</mapper>

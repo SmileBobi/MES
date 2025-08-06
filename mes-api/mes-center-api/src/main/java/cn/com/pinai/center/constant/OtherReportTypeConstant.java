@@ -1,0 +1,1 @@
+package cn.com.pinai.center.constant;/** * 3514焊接线 */public interface OtherReportTypeConstant {    /**     * 激光汇报     */    String LASER = "3514-1005";    /**     * CCD汇报     */    String CCD = "3514-1006";}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TPictureDataMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.dataobject.TPictureData" id="TPictureDataResult">
+        <result property="id"    column="id"/>
+        <result property="imageUrl"    column="image_url"/>
+        <result property="planNum"    column="plan_num"/>
+        <result property="finishNum"    column="finish_num"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+    </resultMap>
+
+    <sql id="selectTPictureDataVo">id,image_url,plan_num,finish_num,create_user,create_time,update_user,update_time,deleted</sql>
+
+    <select id="selectTPictureDataList" parameterType="cn.com.pinai.center.bean.dataobject.TPictureData" resultMap="TPictureDataResult">
+        select <include refid="selectTPictureDataVo"/> from t_picture_data
+        where del_flag='0'
+            <if test="imageUrl != null  and imageUrl != ''"> and image_url = #{imageUrl}</if>
+            <if test="planNum != null "> and plan_num = #{planNum}</if>
+            <if test="finishNum != null "> and finish_num = #{finishNum}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+            <if test="deleted != null "> and deleted = #{deleted}</if>
+    </select>
+
+
+</mapper>

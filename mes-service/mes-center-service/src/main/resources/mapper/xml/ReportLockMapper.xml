@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.ReportLockMapper">
+
+    <delete id="deleteByCodes" parameterType="java.lang.String">
+        DELETE FROM t_report_lock WHERE
+        <if test="materialCodes != null and materialCodes.size() > 0">
+            material_production_code in
+            <foreach item="item" index="index" collection="materialCodes"
+                     open="(" separator=" , " close=")">
+                #{item}
+            </foreach>
+        </if>
+    </delete>
+</mapper>

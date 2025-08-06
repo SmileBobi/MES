@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.CodeRepaintMapper">
+
+    <resultMap type="cn.com.pinai.center.bean.entity.CodeRepaintEntity" id="TCodeRepaintEntity">
+
+    </resultMap>
+
+    <select id="query" parameterType="cn.com.pinai.center.bean.entity.CodeRepaintQueryEntity" resultMap="TCodeRepaintEntity">
+        SELECT a.id ,a.order_id AS orderId,a.material_code AS materialCode, a.old_production_code AS oldProductionCode, a.new_production_code AS newProductionCode,
+            a.keep_work_procedure_code AS keepWorkProcedureCode,b.name AS keepWorkProcedureName,a.create_user AS createUser,
+            a.update_user AS updateUser,a.create_time AS createTime,a.update_time AS updateTime
+        FROM t_code_repaint AS a
+        JOIN t_work_procedure AS b ON a.keep_work_procedure_code = b.code AND b.deleted IS NULL
+        WHERE a.deleted IS NULL
+        <if test = "codeRepaintQueryEntity.orderId!=null and codeRepaintQueryEntity.orderId!='' ">
+            AND a.order_id LIKE #{codeRepaintQueryEntity.orderId}
+        </if>
+        <if test = "codeRepaintQueryEntity.materialCode!=null and codeRepaintQueryEntity.materialCode!='' ">
+            AND a.material_code LIKE #{codeRepaintQueryEntity.materialCode}
+        </if>
+        <if test = "codeRepaintQueryEntity.oldProductionCode!=null and codeRepaintQueryEntity.oldProductionCode!='' ">
+            AND a.old_production_code LIKE #{codeRepaintQueryEntity.oldProductionCode}
+        </if>
+        <if test = "codeRepaintQueryEntity.newProductionCode!=null and codeRepaintQueryEntity.newProductionCode!='' ">
+            AND a.new_production_code LIKE #{codeRepaintQueryEntity.newProductionCode}
+        </if>
+        <if test = "codeRepaintQueryEntity.createNickname!=null and codeRepaintQueryEntity.createNickname!='' ">
+            And a.create_user in (select user_id from t_sys_user where nickname LIKE #{codeRepaintQueryEntity.createNickname})
+        </if>
+        <if test = "codeRepaintQueryEntity.keepWorkProcedureName!=null and codeRepaintQueryEntity.keepWorkProcedureName!='' ">
+            AND b.name LIKE #{codeRepaintQueryEntity.keepWorkProcedureName}
+        </if>
+        <if test = "codeRepaintQueryEntity.createTimeFrom!=null ">
+            AND a.create_time &gt; #{codeRepaintQueryEntity.createTimeFrom}
+        </if>
+        <if test = "codeRepaintQueryEntity.createTimeTo!=null ">
+            AND a.create_time &lt; #{codeRepaintQueryEntity.createTimeTo}
+        </if>
+        ORDER BY a.create_time DESC
+    </select>
+
+    <select id="queryAll" parameterType="cn.com.pinai.center.bean.entity.CodeRepaintQueryEntity" resultMap="TCodeRepaintEntity">
+        SELECT a.id , a.order_id AS orderId,a.material_code AS materialCode,a.old_production_code AS oldProductionCode, a.new_production_code AS newProductionCode,
+        a.keep_work_procedure_code AS keepWorkProcedureCode,b.name AS keepWorkProcedureName,a.create_user AS createUser,
+        a.update_user AS updateUser,a.create_time AS createTime,a.update_time AS updateTime FROM t_code_repaint AS a
+        JOIN t_work_procedure AS b ON a.keep_work_procedure_code = b.code AND b.deleted IS NULL
+        JOIN t_sys_user AS c ON a.create_user = c.user_id AND c.deleted IS NULL
+        WHERE a.deleted IS NULL
+        <if test = "codeRepaintQueryEntity.oldProductionCode!=null and codeRepaintQueryEntity.oldProductionCode!='' ">
+            AND a.old_production_code LIKE #{codeRepaintQueryEntity.oldProductionCode}
+        </if>
+        <if test = "codeRepaintQueryEntity.newProductionCode!=null and codeRepaintQueryEntity.newProductionCode!='' ">
+            AND a.new_production_code LIKE #{codeRepaintQueryEntity.newProductionCode}
+        </if>
+        <if test = "codeRepaintQueryEntity.createNickname!=null and codeRepaintQueryEntity.createNickname!='' ">
+            AND c.nickname LIKE #{codeRepaintQueryEntity.createNickname}
+        </if>
+        <if test = "codeRepaintQueryEntity.keepWorkProcedureName!=null and codeRepaintQueryEntity.keepWorkProcedureName!='' ">
+            AND b.name LIKE #{codeRepaintQueryEntity.keepWorkProcedureName}
+        </if>
+        <if test = "codeRepaintQueryEntity.createTimeFrom!=null ">
+            AND a.create_time &gt; #{codeRepaintQueryEntity.createTimeFrom}
+        </if>
+        <if test = "codeRepaintQueryEntity.createTimeTo!=null ">
+            AND a.create_time &lt; #{codeRepaintQueryEntity.createTimeTo}
+        </if>
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>

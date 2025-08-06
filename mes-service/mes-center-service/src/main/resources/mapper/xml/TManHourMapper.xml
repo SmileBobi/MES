@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TManHourMapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.entity.TManHour" id="TManHourResult">
+        <result property="id"    column="id"/>
+        <result property="version"    column="version"/>
+        <result property="status"    column="status"/>
+        <result property="materialCode"    column="material_code"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+        <result property="auditTime" column="audit_time"/>
+        <result property="auditUser" column="audit_user"/>
+        <result property="bottleneckProcess" column="bottleneck_process"/>
+    </resultMap>
+
+    <sql id="selectTManHourVo">id,version,status,material_code,create_user,update_user,create_time,update_time,deleted,audit_time,audit_user,bottleneck_process</sql>
+    <update id="auditStatus"></update>
+
+    <select id="selectTManHourList" parameterType="cn.com.pinai.center.bean.entity.TManHour" resultMap="TManHourResult">
+        select <include refid="selectTManHourVo"/> from t_man_hour
+        where deleted is null
+            <if test="version != null  and version != ''"> and version = #{version}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="createUser != null  and createUser != ''"> and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''"> and update_user = #{updateUser}</if>
+    </select>
+
+    <select id="getMaxVersion" resultType="cn.com.pinai.center.bean.entity.TManHour"  resultMap="TManHourResult">
+        SELECT
+            <include refid="selectTManHourVo"/>
+        FROM
+            t_man_hour
+        WHERE deleted is null
+        <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+        <if test="version != null  and version != ''"> and version like concat(#{version}, '%')</if>
+        AND (version IS NOT NULL AND LENGTH(version) >= 2)
+        ORDER BY CAST(SUBSTRING(version FROM 2 FOR 2) AS UNSIGNED) DESC LIMIT 1
+    </select>
+
+
+</mapper>

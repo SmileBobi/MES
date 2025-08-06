@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TElectricalMeasurement3595Mapper">
+    
+    <resultMap type="cn.com.pinai.center.bean.entity.TElectricalMeasurement3595" id="TElectricalMeasurement3595Result">
+        <result property="id"    column="id"/>
+        <result property="equipmentId"    column="equipment_id"/>
+        <result property="equipmentName"    column="equipment_name"/>
+        <result property="productionLineId"    column="production_line_id"/>
+        <result property="productionLineName"    column="production_line_name"/>
+        <result property="machineTypeId"    column="machine_type_id"/>
+        <result property="machineTypeName"    column="machine_type_name"/>
+        <result property="resistanceUpperLimit1"    column="resistance_upper_limit1"/>
+        <result property="resistanceLowerLimit1"    column="resistance_lower_limit1"/>
+        <result property="resistanceValue1"    column="resistance_value1"/>
+        <result property="resistanceValue2"    column="resistance_value2"/>
+        <result property="result"    column="result"/>
+        <result property="createUser"    column="create_user"/>
+        <result property="updateUser"    column="update_user"/>
+        <result property="createTime"    column="create_time"/>
+        <result property="updateTime"    column="update_time"/>
+        <result property="deleted"    column="deleted"/>
+    </resultMap>
+
+    <sql id="selectTElectricalMeasurement3595Vo">id,equipment_id,equipment_name,production_line_id,production_line_name,machine_type_id,machine_type_name,resistance_upper_limit,resistance_lower_limit,resistance_value1,resistance_value2,result,create_user,update_user,create_time,update_time,deleted</sql>
+
+    <select id="selectTElectricalMeasurement3595List" parameterType="cn.com.pinai.center.bean.entity.TElectricalMeasurement3595" resultMap="TElectricalMeasurement3595Result">
+        select <include refid="selectTElectricalMeasurement3595Vo"/> from t_electrical_measurement_3595
+        where del_flag='0'
+            <if test="equipmentId != null  and equipmentId != ''"> and equipment_id = #{equipmentId}</if>
+            <if test="equipmentName != null  and equipmentName != ''"> and equipment_name like concat('%', #{equipmentName}, '%')</if>
+            <if test="productionLineId != null  and productionLineId != ''"> and production_line_id = #{productionLineId}</if>
+            <if test="productionLineName != null  and productionLineName != ''"> and production_line_name like concat('%', #{productionLineName}, '%')</if>
+            <if test="machineTypeId != null  and machineTypeId != ''"> and machine_type_id = #{machineTypeId}</if>
+            <if test="machineTypeName != null  and machineTypeName != ''"> and machine_type_name like concat('%', #{machineTypeName}, '%')</if>
+            <if test="result != null "> and result = #{result}</if>
+
+    </select>
+
+
+</mapper>

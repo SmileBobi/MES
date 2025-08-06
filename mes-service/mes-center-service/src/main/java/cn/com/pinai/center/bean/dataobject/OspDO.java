@@ -1,0 +1,64 @@
+package cn.com.pinai.center.bean.dataobject;
+
+import cn.com.pinai.mybatis.bean.BaseDO;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
+
+/**
+ * osp记录表
+ */
+@TableName(value = "t_osp", autoResultMap = true)
+@Data
+public class OspDO extends BaseDO {
+
+    @TableId(type = IdType.AUTO)
+    private Long id;
+
+    /**
+     * 订单编号
+     */
+    private String orderId;
+
+    /**
+     * 物料编码
+     */
+    private String materialCode;
+
+    /**
+     * 设备编号
+     */
+    private String equipmentId;
+
+    /**
+     * 产线
+     */
+    private String productionLine;
+
+    /**
+     * 治具编码
+     */
+    private String gaugeCode;
+
+    /**
+     * 班次
+     */
+    private String classes;
+
+    /**
+     * 贴膜周转标签
+     */
+    private String filmApplicationLabel;
+
+    /**
+     * 周转数量
+     */
+    private Integer turnoverQuantity;
+
+    /**
+     * 使用数量
+     */
+    private Integer useCount;
+
+}

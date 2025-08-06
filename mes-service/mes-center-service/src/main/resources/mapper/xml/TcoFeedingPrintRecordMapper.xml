@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.TcoFeedingPrintRecordMapper">
+    <select id="getDeductionOfRemainingQuantityByFeedingId" resultType="java.lang.Integer">
+        select ifnull(sum(deduction_of_remaining_quantity), 0)
+        from t_feeding_print_record
+        where feeding_id = #{feedingId}
+          and id != #{id}
+    </select>
+
+    <select id="getResidueCountByFeedingId" resultType="java.lang.Integer">
+        select ifnull(sum(residue_count), 0)
+        from t_feeding_print_record
+        where feeding_id = #{feedingId}
+          and residue_count > 0
+    </select>
+</mapper>

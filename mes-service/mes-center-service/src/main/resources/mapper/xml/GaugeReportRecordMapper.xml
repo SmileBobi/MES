@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.GaugeReportRecordMapper">
+
+    <select id="getGaugeMaxDate" resultType="cn.com.pinai.center.bean.entity.GaugeReportRecordEntity">
+        SELECT
+             gauge_code gaugeCode, MAX(create_time) AS createTime
+         FROM
+             t_gauge_report_record
+         GROUP BY
+             gauge_code
+    </select>
+</mapper>

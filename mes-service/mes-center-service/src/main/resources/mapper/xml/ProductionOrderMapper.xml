@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.ProductionOrderMapper">
+    <resultMap id="planResult" type="cn.com.pinai.center.bean.entity.ProductionOrderPlanEntity">
+        <result column="order_id" property="orderId"></result>
+        <result column="parent_order_id" property="parentOrderId"></result>
+        <result column="code" property="processRouteCode"></result>
+        <result column="name" property="processRouteName"></result>
+        <result column="certificate_time" property="certificateTime"></result>
+        <result column="material_Code" property="materialCode"></result>
+        <result column="material_name" property="materialName"></result>
+        <result column="workCenter_name" property="workCenterName"></result>
+        <result column="planned_quantity" property="plannedQuantity"></result>
+        <result column="accomplish_quantity" property="accomplishQuantity"></result>
+        <result column="unit" property="unit"></result>
+        <result column="status" property="status"></result>
+        <result column="close_status" property="closeStatus"></result>
+        <collection property="plans" ofType="cn.com.pinai.center.bean.entity.ProductionOrderDetailEntity">
+            <result column="ok_quantity" property="okQuantity"></result>
+            <result column="procedure_code" property="procedureCode"></result>
+            <result column="procedure_name" property="procedureName"></result>
+            <result column="ng_quantity" property="ngQuantity"></result>
+            <result column="work_report" property="workReport"></result>
+            <result column="work_report_non_scan" property="workReportNonScan"></result>
+        </collection>
+    </resultMap>
+<!--    <select id="getOrderPlanEntityByOrderId" resultMap="planResult">-->
+<!--        select pr.code, pr.name, o.*, d.*-->
+<!--        from t_production_order as o-->
+<!--                 join t_process_route AS pr on o.process_route_code = pr.code-->
+<!--                 LEFT JOIN t_production_order_detail AS d ON d.order_id = o.order_id-->
+<!--        where o.order_id = #{orderId} ORDER BY d.id ASC-->
+<!--    </select>-->
+
+    <select id="getOrderPlanEntityByOrderId" resultMap="planResult">
+        select pr.code, pr.name, o.*, d.*
+        from t_production_order as o
+                 join t_process_route AS pr on o.process_route_code = pr.code
+                 LEFT JOIN t_production_order_detail AS d ON d.order_id = o.order_id
+                 LEFT JOIN t_pr_work_procedure AS e ON o.process_route_code = process_code AND d.procedure_code = e.work_procedure_code
+        where o.order_id = #{orderId} ORDER BY e.serial_num ASC
+    </select>
+</mapper>

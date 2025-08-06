@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.AndonMapper">
+
+    <resultMap type="cn.com.pinai.center.bean.api.resp.AndonRes" id="TAndonResult">
+
+    </resultMap>
+
+    <resultMap type="cn.com.pinai.center.bean.api.resp.AndonOutput" id="TAndonOutput">
+
+    </resultMap>
+
+    <sql id="selectTAndonVo">id,andon_no,status,device_id,create_user,update_user,sign_in_personal_no,remove_personal_no,sign_in_duration,deal_duration,create_time,update_time,alarm_time,sign_in_time,remove_time,deleted</sql>
+
+    <select id="query" parameterType="cn.com.pinai.center.bean.entity.AndonQueryEntity" resultMap="TAndonResult">
+        SELECT
+        a.id AS id, a.andon_no AS andonNo, a.status AS status, a.device_id AS deviceId, a.alarm_time AS alarmTime,
+        a.sign_in_time AS sign_in_time, a.sign_in_personal_no AS signInPersonalNo, a.remove_time AS removeTime,
+        a.remove_personal_no AS removePersonalNo, a.sign_in_duration AS signInDuration, a.deal_duration AS dealDuration,
+        d.name AS machineType, c.name AS productLine, e.name AS signInPersonalName, f.name AS removePersonalName
+        FROM
+        t_andon AS a
+        LEFT JOIN t_equipment AS b
+        ON a.device_id = b.equipment_id
+        LEFT JOIN t_production_line AS c
+        ON b.production_line_id = c.production_line_id
+        LEFT JOIN t_machine_type AS d
+        on c.machine_type_id = d.machine_type_id
+        LEFT JOIN t_maintenance_personnel AS e
+        ON a.sign_in_personal_no = e.personal_no
+        LEFT JOIN t_maintenance_personnel AS f
+        ON a.remove_personal_no = f.personal_no
+        WHERE 1=1
+        <if test = "andonQueryEntity.status!=null and andonQueryEntity.status!='' ">
+            AND a.status = #{andonQueryEntity.status}
+        </if>
+        <if test = "andonQueryEntity.machineType!=null and andonQueryEntity.machineType!='' ">
+            AND d.machine_type_id = #{andonQueryEntity.machineType}
+        </if>
+        <if test = "andonQueryEntity.alarmStartTime!=null ">
+            AND a.alarm_time &gt; #{andonQueryEntity.alarmStartTime}
+        </if>
+        <if test = "andonQueryEntity.alarmEndTime!=null ">
+            AND a.alarm_time &lt; #{andonQueryEntity.alarmEndTime}
+        </if>
+        <if test = "andonQueryEntity.deviceId!=null and andonQueryEntity.deviceId!='' ">
+            AND a.device_id = #{andonQueryEntity.deviceId}
+        </if>
+        <if test = "andonQueryEntity.signInPersonalNo!=null and andonQueryEntity.signInPersonalNo!='' ">
+            AND (e.personal_no LIKE #{andonQueryEntity.signInPersonalNo}
+            OR e.name LIKE #{andonQueryEntity.signInPersonalNo})
+        </if>
+        <if test = "andonQueryEntity.removePersonalNo!=null and andonQueryEntity.removePersonalNo!='' ">
+            AND (f.personal_no LIKE #{andonQueryEntity.removePersonalNo}
+            OR f.name LIKE #{andonQueryEntity.removePersonalNo})
+        </if>
+        <if test = "andonQueryEntity.signInDurationFrom!=null ">
+            AND a.sign_in_duration &gt; #{andonQueryEntity.signInDurationFrom}+0
+        </if>
+        <if test = "andonQueryEntity.signInDurationTo!=null ">
+            AND a.sign_in_duration &lt; #{andonQueryEntity.signInDurationTo}+0
+        </if>
+        <if test = "andonQueryEntity.dealDurationFrom!=null ">
+            AND a.deal_duration &gt; #{andonQueryEntity.dealDurationFrom}+0
+        </if>
+        <if test = "andonQueryEntity.dealDurationTo!=null ">
+            AND a.deal_duration &lt; #{andonQueryEntity.dealDurationTo}+0
+        </if>
+        ORDER BY a.andon_no DESC
+    </select>
+
+    <select id="queryAll" parameterType="cn.com.pinai.center.bean.entity.AndonQueryEntity" resultMap="TAndonOutput">
+        SELECT
+        a.id AS id, a.andon_no AS andonNo, a.status AS status, a.device_id AS deviceId, a.alarm_time AS alarmTime,
+        a.sign_in_time AS sign_in_time, a.sign_in_personal_no AS signInPersonalNo, a.remove_time AS removeTime,
+        a.remove_personal_no AS removePersonalNo, a.sign_in_duration AS signInDuration, a.deal_duration AS dealDuration,
+        d.name AS machineType, c.name AS productLine, e.name AS signInPersonalName, f.name AS removePersonalName
+        FROM
+        t_andon AS a
+        LEFT JOIN t_equipment AS b
+        ON a.device_id = b.equipment_id
+        LEFT JOIN t_production_line AS c
+        ON b.production_line_id = c.production_line_id
+        LEFT JOIN t_machine_type AS d
+        on c.machine_type_id = d.machine_type_id
+        LEFT JOIN t_maintenance_personnel AS e
+        ON a.sign_in_personal_no = e.personal_no
+        LEFT JOIN t_maintenance_personnel AS f
+        ON a.remove_personal_no = f.personal_no
+        WHERE 1=1
+        <if test = "andonQueryEntity.status!=null and andonQueryEntity.status!='' ">
+            AND a.status = #{andonQueryEntity.status}
+        </if>
+        <if test = "andonQueryEntity.machineType!=null and andonQueryEntity.machineType!='' ">
+            AND d.machine_type_id = #{andonQueryEntity.machineType}
+        </if>
+        <if test = "andonQueryEntity.alarmStartTime!=null ">
+            AND a.alarm_time &gt; #{andonQueryEntity.alarmStartTime}
+        </if>
+        <if test = "andonQueryEntity.alarmEndTime!=null ">
+            AND a.alarm_time &lt; #{andonQueryEntity.alarmEndTime}
+        </if>
+        <if test = "andonQueryEntity.deviceId!=null and andonQueryEntity.deviceId!='' ">
+            AND a.device_id = #{andonQueryEntity.deviceId}
+        </if>
+        <if test = "andonQueryEntity.signInPersonalNo!=null and andonQueryEntity.signInPersonalNo!='' ">
+            AND (e.personal_no LIKE #{andonQueryEntity.signInPersonalNo}
+            OR e.name LIKE #{andonQueryEntity.signInPersonalNo})
+        </if>
+        <if test = "andonQueryEntity.removePersonalNo!=null and andonQueryEntity.removePersonalNo!='' ">
+            AND (f.personal_no LIKE #{andonQueryEntity.removePersonalNo}
+            OR f.name LIKE #{andonQueryEntity.removePersonalNo})
+        </if>
+        <if test = "andonQueryEntity.signInDurationFrom!=null ">
+            AND a.sign_in_duration &gt; #{andonQueryEntity.signInDurationFrom}+0
+        </if>
+        <if test = "andonQueryEntity.signInDurationTo!=null ">
+            AND a.sign_in_duration &lt; #{andonQueryEntity.signInDurationTo}+0
+        </if>
+        <if test = "andonQueryEntity.dealDurationFrom!=null ">
+            AND a.deal_duration &gt; #{andonQueryEntity.dealDurationFrom}+0
+        </if>
+        <if test = "andonQueryEntity.dealDurationTo!=null ">
+            AND a.deal_duration &lt; #{andonQueryEntity.dealDurationTo}+0
+        </if>
+        ORDER BY a.andon_no DESC
+    </select>
+
+    <select id="queryById" resultMap="TAndonResult">
+        SELECT
+            a.id AS id, a.andon_no AS andonNo, a.status AS status, a.device_id AS deviceId, a.alarm_time AS alarmTime,
+            a.sign_in_time AS sign_in_time, a.sign_in_personal_no AS signInPersonalNo, a.remove_time AS removeTime,
+            a.remove_personal_no AS removePersonalNo, a.sign_in_duration AS signInDuration, a.deal_duration AS dealDuration,
+            d.name AS machineType, c.name AS productLine, e.name AS signInPersonalName, f.name AS removePersonalName
+        FROM
+            t_andon AS a
+                LEFT JOIN t_equipment AS b
+                          ON a.device_id = b.equipment_id
+                LEFT JOIN t_production_line AS c
+                          ON b.production_line_id = c.production_line_id
+                LEFT JOIN t_machine_type AS d
+                          on c.machine_type_id = d.machine_type_id
+                LEFT JOIN t_maintenance_personnel AS e
+                          ON a.sign_in_personal_no = e.personal_no
+                LEFT JOIN t_maintenance_personnel AS f
+                          ON a.remove_personal_no = f.personal_no
+        WHERE a.id = #{id}
+    </select>
+
+    <select id="queryByTimeAndStatus" resultMap="TAndonResult">
+        SELECT
+        a.id AS id, a.andon_no AS andonNo, a.status AS status, a.device_id AS deviceId, a.alarm_time AS alarmTime,
+        a.sign_in_time AS sign_in_time, a.sign_in_personal_no AS signInPersonalNo, a.remove_time AS removeTime,
+        a.remove_personal_no AS removePersonalNo, a.sign_in_duration AS signInDuration, a.deal_duration AS dealDuration,
+        d.name AS machineType, c.name AS productLine, e.name AS signInPersonalName, f.name AS removePersonalName
+        FROM
+        t_andon AS a
+        LEFT JOIN t_equipment AS b
+        ON a.device_id = b.equipment_id
+        LEFT JOIN t_production_line AS c
+        ON b.production_line_id = c.production_line_id
+        LEFT JOIN t_machine_type AS d
+        on c.machine_type_id = d.machine_type_id
+        LEFT JOIN t_maintenance_personnel AS e
+        ON a.sign_in_personal_no = e.personal_no
+        LEFT JOIN t_maintenance_personnel AS f
+        ON a.remove_personal_no = f.personal_no
+        WHERE a.alarm_time &gt; #{start} AND a.alarm_time &lt; #{end}
+        <if test = "status!=null and status!='' ">
+            AND a.status = #{status}
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.ExamPaperQuestionMapper">
+
+    <delete id="deleteByPaperId" parameterType="java.lang.String">
+        DELETE FROM t_exam_paper_question
+        WHERE paper_id = #{paperId}
+    </delete>
+
+    <select id="getQuestionDetailByPaperId" resultType="cn.com.pinai.center.bean.entity.ExamPaperQuestionDetailEntity" parameterType="java.lang.String">
+        SELECT
+            q.paper_id,
+            q.question_id,
+            qb.question_content,
+            qb.question_type,
+            qb.question_option,
+            qb.is_multiple,
+            qb.question_result
+        FROM t_exam_paper_question q
+        LEFT JOIN t_exam_question_bank qb ON q.question_id = qb.question_id
+        WHERE
+            q.paper_id = #{paperId}
+        ORDER BY qb.question_type ASC
+    </select>
+
+    <select id="getQuestionScoreDetailByPaperId" resultType="cn.com.pinai.center.bean.entity.ExamPaperQuestionScoreDetailEntity" parameterType="java.lang.String">
+        SELECT
+            q.paper_id,
+            q.question_id,
+            q.question_score,
+            qb.question_content,
+            qb.question_type,
+            qb.question_option,
+            qb.question_result
+        FROM t_exam_paper_question q
+        LEFT JOIN t_exam_question_bank qb ON q.question_id = qb.question_id
+        WHERE
+            q.paper_id = #{paperId}
+        ORDER BY qb.question_type ASC
+    </select>
+
+    <select id="getAnsweredQuestionDetailByPaperId" resultType="cn.com.pinai.center.bean.entity.ExamPaperAnsweredQuestionDetailEntity" parameterType="java.lang.String">
+        SELECT
+            q.paper_id,
+            q.question_id,
+            q.question_score,
+            qb.question_content,
+            qb.question_type,
+            qb.question_option,
+            qb.question_result,
+            a.answer_content
+        FROM
+            t_exam_paper_question q
+                LEFT JOIN
+            t_exam_answer a
+            ON q.paper_id = a.paper_id
+                AND q.question_id = a.question_id
+                AND a.user_id = #{userId}
+                LEFT JOIN
+            t_exam_question_bank qb
+            ON q.question_id = qb.question_id
+        WHERE
+            q.paper_id = #{paperId}
+        ORDER BY  qb.question_type asc
+    </select>
+
+    <select id="getOneByQuestionIdAndPaperId" resultType="cn.com.pinai.center.bean.entity.ExamPaperQuestionScoreDetailEntity" parameterType="java.lang.String">
+        SELECT
+            q.paper_id,
+            q.question_id,
+            q.question_score,
+            qb.question_content,
+            qb.question_type,
+            qb.question_option,
+            qb.question_result
+        FROM
+            t_exam_paper_question q
+        LEFT JOIN
+            t_exam_question_bank qb
+                ON q.question_id = qb.question_id
+        WHERE
+            q.paper_id = #{paperId}
+        and q.question_id = #{questionId}
+    </select>
+
+    <select id="getQuestionIdsByPaperId" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT question_id
+        FROM t_exam_paper_question
+        WHERE paper_id = #{paperId}
+    </select>
+
+</mapper>

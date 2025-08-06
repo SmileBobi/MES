@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.PreProcessOrderRelationMapper">
+
+    <select id="listByOrderIds" resultType="cn.com.pinai.center.bean.api.resp.PreProcessOrderRelationOutput">
+        SELECT t1.*
+        FROM t_pre_process_order_relation t1
+        JOIN (
+        SELECT order_id, MAX(create_time) AS create_time
+        FROM t_pre_process_order_relation
+        GROUP BY order_id
+        ) t2 ON t1.order_id = t2.order_id AND t1.create_time = t2.create_time
+        WHERE t1.order_id IN
+        <foreach collection="orderIds" item="orderId" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </select>
+
+</mapper>

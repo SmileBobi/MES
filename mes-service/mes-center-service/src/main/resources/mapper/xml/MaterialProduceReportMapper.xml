@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.MaterialProduceReportMapper">
+    <select id="getReportCensus" resultType="cn.com.pinai.center.bean.entity.ReportCensusEntity"
+            parameterType="cn.com.pinai.center.bean.entity.ReportCensusQueryEntity">
+        select
+        sum(ok_num)+sum(err_num) as total
+        ,sum(ok_num) as okNum
+        ,sum(err_num) as ngNum
+        from
+        (
+        select
+        0 ok_num
+        ,count(1) err_num
+        from t_material_produce_report
+        where
+        operation_time &gt;= #{startTime}
+        <if test="endTime != null">
+            and operation_time &lt; #{endTime}
+        </if>
+        <if test="machineTypeId != null and machineTypeId != ''">
+            and machine_type_id = #{machineTypeId}
+        </if>
+        and deleted is null
+        <if test="reportType != null and reportType != ''">
+            and report_type = #{reportType}
+        </if>
+        and equipment_id = #{equipmentId}
+        and result = 0
+        and new_record = true
+        UNION all
+        select
+        count(1) ok_num
+        ,0 err_num
+        from t_material_produce_report
+        where
+        operation_time &gt;= #{startTime}
+        <if test="endTime != null">
+            and operation_time &lt; #{endTime}
+        </if>
+        <if test="machineTypeId != null and machineTypeId != ''">
+            and machine_type_id = #{machineTypeId}
+        </if>
+        and deleted is null
+        <if test="reportType != null and reportType != ''">
+            and report_type = #{reportType}
+        </if>
+        and equipment_id = #{equipmentId}
+        and result = 1
+        and new_record = true
+        ) as a
+    </select>
+
+    <select id="getProcedureYield" resultType="cn.com.pinai.center.bean.entity.ProcedureYieldEntity"
+            parameterType="cn.com.pinai.center.bean.entity.ProcedureYieldQueryEntity">
+        select
+        count(1) ok_num
+        from t_material_produce_report
+        where
+        operation_time between #{startTime}
+        and #{endTime}
+        and machine_type_id = #{machineTypeId}
+        and deleted is null
+        and procedure_code = #{procedureCode}
+        and result = 1
+        and new_record = true
+    </select>
+
+    <select id="getErrorCensus" resultType="cn.com.pinai.center.bean.entity.ErrorCensusEntity"
+            parameterType="cn.com.pinai.center.bean.entity.ProductionErrorCensusEntity">
+        SELECT
+	        error_code,
+	        count(id) as num
+        FROM t_material_produce_report
+        WHERE
+        operation_time between #{startTime}
+        and #{endTime}
+        and machine_type_id = #{machineTypeId}
+        and result = 0
+        and error_code is not null
+        and deleted is null
+        GROUP BY error_code
+    </select>
+
+    <select id="getMaterialProduceReportByCode" resultType="cn.com.pinai.center.bean.api.resp.ReportDateOutInfo">
+        SELECT
+            material_production_code materialProductionCode,
+            MAX( CASE WHEN report_type = '1001' THEN operation_time END ) AS operationTime1001,
+            MAX( CASE WHEN report_type = '1002' THEN operation_time END ) AS operationTime1002,
+            MAX( CASE WHEN report_type = '1003' THEN operation_time END ) AS operationTime1003,
+            MAX( CASE WHEN report_type = '1004' THEN operation_time END ) AS operationTime1004,
+            MAX( CASE WHEN report_type = '1005' THEN operation_time END ) AS operationTime1005,
+            MAX( CASE WHEN report_type = '1006' THEN operation_time END ) AS operationTime1006,
+            MAX( CASE WHEN report_type = '1007' THEN operation_time END ) AS operationTime1007,
+            MAX( CASE WHEN report_type = '1008' THEN operation_time END ) AS operationTime1008,
+            MAX( CASE WHEN report_type = '1009' THEN operation_time END ) AS operationTime1009,
+            MAX( CASE WHEN report_type = '1010' THEN operation_time END ) AS operationTime1010,
+            MAX( CASE WHEN report_type = '1011' THEN operation_time END ) AS operationTime1011,
+            MAX( CASE WHEN report_type = '1012' THEN operation_time END ) AS operationTime1012
+        FROM
+            t_material_produce_report
+        WHERE
+            material_production_code in
+            <foreach collection="queryList" item="code" open="(" close=")" separator=",">
+              #{code}
+            </foreach>
+	    AND new_record = 1 and deleted is null and new_record = true
+        GROUP BY
+            material_production_code
+    </select>
+
+    <update id="updateTableBySql">
+        ${sql}
+    </update>
+
+    <select id="countBySql" resultType="java.lang.Integer">
+        ${sql}
+    </select>
+</mapper>

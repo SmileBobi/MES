@@ -1,0 +1,55 @@
+server:
+  port: 9201
+spring:
+  application:
+    name: mes-api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user-service/**
+          filters:
+            - StripPrefix=1
+        - id: mes-center-service
+          uri: lb://center-service
+          predicates:
+            - Path=/center-service/**
+          filters:
+            - StripPrefix=1
+
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  redis:
+    host: 192.168.200.12 #单机配置
+    port: 6378 #单机配置
+    #cluster:
+    # Redis默认情况下有16个分片，配置具体使用的分片，默认为0
+    database: 0
+    lettuce:
+      pool:
+        # 连接池最大连接数 默认8 ，负数表示没有限制
+        max-active: 8
+        # 连接池最大阻塞等待时间（使用负值表示没有限制） 默认-1
+        max-wait: -1
+        # 连接池中的最大空闲连接 默认8
+        max-idle: 8
+        # 连接池中的最小空闲连接 默认0
+        min-idle: 0
+logging:
+  level:
+    org.springframework.cloud: debug
+sa-token:
+  is-log: true
+  token-name: token
+  timeout: -1
+  activity-timeout: 86400
+  is-share: false
+  is-read-body: false
+  is-read-cookie: false
+  token-style: simple-uuid

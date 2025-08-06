@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.ShiftsMapper">
+
+    <resultMap id="ShiftsEntity" type="cn.com.pinai.center.bean.entity.ShiftsEntity">
+
+    </resultMap>
+
+    <!-- 查询某一年的某个月的排班信息，并以JSON格式返回 -->
+    <select id="selectShiftsByYearAndMonth" parameterType="map" resultType="map">
+        SELECT
+            DAY(shift_date) as day,
+            IFNULL(
+                    CONCAT(
+                            '{',
+                            GROUP_CONCAT(
+                                    CONCAT(
+                                            '"', shift_category, '": [',
+                                            IFNULL(shift_types, ''),  -- 确保 shift_type 为空时返回空数组
+                                            ']'
+                                        ) ORDER BY shift_category SEPARATOR ', '
+                                ),
+                            '}'
+                        ), '{}'
+                ) AS shiftInfo  -- 如果 shift_info 为空时返回空对象 {}
+        FROM (
+                 SELECT
+                     shift_date,
+                     shift_category,
+                     GROUP_CONCAT(DISTINCT CONCAT('', shift_type, '') ORDER BY shift_type SEPARATOR ', ') AS shift_types
+                 FROM
+                     t_shifts
+                 WHERE
+                     YEAR(shift_date) = #{year}
+                   AND MONTH(shift_date) = #{month}
+                 GROUP BY
+                     shift_date, shift_category
+             ) AS shift_data
+        GROUP BY
+            shift_date;
+
+    </select>
+
+    <select id="listByDates" parameterType="map" resultMap="ShiftsEntity">
+        SELECT *
+        FROM t_shifts
+        WHERE
+        shift_type is not null
+        AND shift_category = #{shiftCategory}
+        AND shift_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+</mapper>

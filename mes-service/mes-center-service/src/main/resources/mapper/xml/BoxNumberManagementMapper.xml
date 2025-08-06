@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.BoxNumberManagementMapper">
+    <select id="getMaterialDate" resultType="cn.com.pinai.center.bean.entity.MaterialProduceReportEntity"
+            parameterType="java.lang.String">
+        select DISTINCT IF(SUBSTRING(material_production_code, 1, 3) = 'YK1',
+                           SUBSTRING(material_production_code, 1, 7),
+                           IF(SUBSTRING(material_production_code, 1, 3) = 'PYK',
+                              SUBSTRING(material_production_code, 1, 12),
+                              SUBSTRING(material_production_code, 1, 9))) as material_production_code
+        from t_material_produce_report
+        where package_code = #{boxNumber};
+    </select>
+</mapper>

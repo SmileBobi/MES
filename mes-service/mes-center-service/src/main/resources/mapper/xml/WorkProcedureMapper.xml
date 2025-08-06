@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.pinai.center.mapper.WorkProcedureMapper">
+
+    <resultMap type="cn.com.pinai.center.bean.dataobject.WorkProcedureDo" id="TWorkProcedureDo">
+        <result column="work_procedure_code" property="code"></result>
+        <result column="work_procedure_name" property="name"></result>
+    </resultMap>
+
+    <select id="queryByMaterialCode" parameterType="java.lang.String" resultMap="TWorkProcedureDo">
+        SELECT
+            work_procedure_code,work_procedure_name,serial_num
+        FROM
+            t_process_route pr,
+            t_pr_work_procedure pwp
+        WHERE
+            pr. CODE = pwp.process_code
+            AND pr.material_code = #{materialCode}
+            AND work_report = '1'
+            AND pr.deleted is null
+            AND pwp.deleted is null
+        GROUP BY
+            work_procedure_code,work_procedure_name,serial_num
+        order by serial_num
+    </select>
+
+</mapper>

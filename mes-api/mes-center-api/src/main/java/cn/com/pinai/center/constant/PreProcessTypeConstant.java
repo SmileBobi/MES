@@ -1,0 +1,1 @@
+package cn.com.pinai.center.constant;public interface PreProcessTypeConstant {    String APPEARANCE_CHECK = "外形检验";    String PUNCH_SHAPE = "冲外形";    String OSP = "OSP";    String HOT_PRESSING = "热压";    String FILM_APPLICATION = "贴膜";    String PI_RECORDS = "冲Pi膜";    String CU_RECORDS = "冲Cu";}
